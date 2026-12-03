@@ -1,0 +1,129 @@
+/* Xperium — maquette du site vitrine (02/12/2026). Même ligne que le site des guides : Cinzel + EB Garamond, fond nuit, accents néon. */
+@font-face{font-family:"Cinzel";src:url("polices/cinzel.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("polices/eb-garamond.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("polices/eb-garamond-italique.woff2") format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+
+:root{
+  --nuit:#01040e; --nuit2:#060a17; --carte:#0a1020; --bord:rgba(125,227,255,.18);
+  --texte:#efe4d2; --gris:#a9b0c2; --or-pale:#f3dfb0; --bleu:#3da5ff; --menthe:#4fe0a0;
+  --titre:"Cinzel",Georgia,serif; --corps:"EB Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--nuit)}
+body{margin:0;background:var(--nuit);color:var(--texte);font-family:var(--corps);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.xp-cache{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.xp-saut{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:8px;background:var(--or-pale);color:#140d0a;font-weight:700;text-decoration:none}
+.xp-saut:focus{top:12px}
+
+/* ================= ACCUEIL : l'image en grand, la vidéo par-dessus ================= */
+/* l'arbre en PLEINE LARGEUR (comme le site des guides) ; fond de page = fond mesuré de l'image (#01040E) */
+.xp-scene{position:relative;z-index:1;background:transparent;overflow:hidden}   /* transparent : les racines passent sous le bas effacé de l'arbre (raccord sans bord) */
+.xp-cadre{position:relative;width:100%;aspect-ratio:1672/941}
+.xp-cadre > img,.xp-cadre > video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;
+  /* aucune limite visible : le bas (les racines) et les côtés s'effacent doucement dans le fond de la page */
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,rgba(0,0,0,.55) 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 70%,rgba(0,0,0,.55) 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);
+  mask-composite:intersect}
+.xp-cadre > video{opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.xp-cadre > video.xp-devant{opacity:1}
+.xp-cadre > video.xp-relais{transition-duration:.9s}
+
+/* les 5 médaillons : une zone cliquable invisible, un léger halo au survol */
+.xp-portes{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:3}
+.xp-porte{position:absolute;display:block;border-radius:50%;transform:translate(-50%,-50%);aspect-ratio:1;text-decoration:none;outline:none}
+.xp-porte::after{content:"";position:absolute;inset:-16%;border-radius:50%;opacity:0;transition:opacity .35s ease;pointer-events:none;
+  background:radial-gradient(closest-side,transparent 62%,color-mix(in srgb,var(--c) 50%,transparent) 75%,color-mix(in srgb,var(--c) 18%,transparent) 87%,transparent 100%);
+  mix-blend-mode:screen}   /* pas de box-shadow : il laissait un anneau sombre autour du médaillon */
+.xp-porte:hover::after,.xp-porte:focus-visible::after{opacity:1}
+.xp-porte:focus-visible{box-shadow:0 0 0 3px var(--or-pale)}
+
+/* LES RACINES (image de Solo, racines.png, telle quelle) : elles prennent le relais sous l'arbre et descendent
+   DERRIÈRE le contenu, en pleine largeur. Elles commencent sous le bas effacé de l'arbre et apparaissent en fondu (aucun bord). */
+.xp-suite{position:relative}
+.xp-suite > *:not(.xp-racines){position:relative;z-index:1}
+.xp-racines{position:absolute;left:0;right:0;top:-12vw;bottom:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
+  background-repeat:no-repeat;background-position:center top;background-size:100% auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12vw,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12vw,#000 80%,transparent 100%)}
+.xp-racines.xp-pret{opacity:.8}
+/* pages d'univers : des racines discrètes en bas de page */
+.xp-page{position:relative;min-height:100vh}
+.xp-page > *:not(.xp-racines):not(.xp-saut){position:relative;z-index:1}
+.xp-racines.xp-bas{top:auto;height:340px;background-position:center top;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 60%);mask-image:linear-gradient(to bottom,transparent 0,#000 60%)}
+.xp-racines.xp-bas.xp-pret{opacity:.3}
+
+/* l'accueil du visiteur : la mascotte qui fait coucou. Le fond bleu nuit uni de la vidéo (#010C1C mesuré)
+   se fond dans la page par un masque ovale : aucun bord, aucun rectangle visible. */
+.xp-bienvenue{max-width:1180px;margin:0 auto;padding:24px 24px 0;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:8px 32px;align-items:center}
+.xp-mascotte{position:relative;aspect-ratio:16/9;
+  -webkit-mask-image:radial-gradient(ellipse 50% 58% at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 58% at 50% 46%,#000 62%,transparent 100%)}
+.xp-mascotte > img,.xp-mascotte > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xp-mascotte > video{opacity:0;transition:opacity .6s ease}
+.xp-mascotte > video.xp-devant{opacity:1}
+.xp-bienvenue h2{font-family:var(--titre);font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:.06em;color:var(--or-pale);margin:0 0 12px;
+  text-shadow:0 0 6px var(--nuit),0 0 16px var(--nuit)}
+.xp-bienvenue p{margin:0;font-size:21px;max-width:28em;text-shadow:0 0 6px var(--nuit),0 0 14px var(--nuit)}
+
+/* sous l'image : les univers en clair (pour tout le monde, au clavier comme à la souris) */
+.xp-liste{max-width:1180px;margin:0 auto;padding:64px 24px 40px}
+.xp-liste h2{font-family:var(--titre);font-weight:700;font-size:28px;letter-spacing:.08em;color:var(--or-pale);text-align:center;margin:0 0 28px;
+  text-shadow:0 0 6px var(--nuit),0 0 16px var(--nuit),0 0 28px var(--nuit)}   /* lisible même si un filament de racine passe derrière */
+.xp-pied{text-shadow:0 0 6px var(--nuit),0 0 14px var(--nuit)}
+.xp-grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.xp-grille li{grid-column:span 2}
+.xp-grille li.xp-grand{grid-column:span 3}
+.xp-carte{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px 22px;border-radius:14px;text-decoration:none;background:var(--carte);
+  border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:border-color .25s,box-shadow .25s}
+.xp-carte:hover,.xp-carte:focus-visible{border-color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 30%,transparent);outline:none}
+.xp-carte b{font-family:var(--titre);font-size:21px;letter-spacing:.06em;color:var(--c)}
+.xp-carte span{color:var(--texte)}
+.xp-carte .xp-etat{margin-top:auto;align-self:flex-start}
+
+/* l'état : Disponible, En préparation, Bientôt */
+.xp-etat{display:inline-block;padding:3px 13px;border-radius:999px;font-family:var(--titre);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.xp-etat.disponible{background:rgba(79,224,160,.14);border:1px solid var(--menthe);color:var(--menthe)}
+.xp-etat.preparation{background:rgba(61,165,255,.12);border:1px solid var(--bleu);color:#9fd2ff}
+.xp-etat.bientot{border:1px dashed rgba(169,176,194,.7);color:var(--gris)}
+
+.xp-pied{max-width:1180px;margin:0 auto;padding:26px 24px 40px;border-top:1px solid var(--bord);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--gris);font-size:16px}
+.xp-pied a{color:var(--or-pale)}
+
+/* ================= PAGE D'UNIVERS : un seul modèle ================= */
+.xp-bandeau{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.xp-marque{font-family:var(--titre);font-weight:700;font-size:24px;letter-spacing:.14em;color:var(--or-pale);text-decoration:none}
+.xp-menu{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none}
+.xp-menu a{font-family:var(--titre);font-size:14px;font-weight:700;letter-spacing:.08em;text-decoration:none;color:var(--gris);padding:4px 0;border-bottom:2px solid transparent}
+.xp-menu a:hover,.xp-menu a:focus-visible{color:var(--c);outline:none;border-bottom-color:var(--c)}
+.xp-menu a[aria-current]{color:var(--c);border-bottom-color:var(--c)}
+
+.xp-univers{max-width:1180px;margin:0 auto;padding:26px 24px 64px}
+.xp-tete{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;padding:12px 0 40px}
+.xp-embleme{width:220px;aspect-ratio:1;border-radius:50%;background-repeat:no-repeat;box-shadow:0 0 60px color-mix(in srgb,var(--c) 30%,transparent)}
+.xp-tete h1{font-family:var(--titre);font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.1;letter-spacing:.06em;margin:0 0 12px;color:var(--c);
+  text-shadow:0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.xp-phrase{font-size:24px;line-height:1.45;margin:0 0 18px;color:var(--texte);max-width:30em}
+.xp-blocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.xp-bloc{padding:24px 24px 22px;border-radius:14px;background:var(--carte);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);position:relative}
+.xp-bloc::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.xp-bloc h2{font-family:var(--titre);font-weight:700;font-size:19px;letter-spacing:.04em;line-height:1.3;margin:0 0 10px;color:var(--c)}
+.xp-bloc p{margin:0}
+.xp-bloc .xp-etat{margin-top:12px}
+.xp-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.xp-bouton{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-family:var(--titre);font-weight:700;font-size:14.5px;letter-spacing:.06em;text-decoration:none;
+  color:var(--or-pale);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);transition:box-shadow .2s,background .2s}
+.xp-bouton:hover,.xp-bouton:focus-visible{box-shadow:0 0 24px color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 22%,transparent);outline:none}
+.xp-bouton.xp-retour{border-color:rgba(169,176,194,.45);color:var(--gris);background:none}
+
+@media (max-width:900px){
+  .xp-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xp-grille li,.xp-grille li.xp-grand{grid-column:span 1}
+  .xp-blocs{grid-template-columns:minmax(0,1fr)}
+  .xp-tete{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .xp-embleme{width:160px}
+  .xp-bienvenue{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+  .xp-mascotte{width:100%;max-width:520px}
+}
+@media (max-width:560px){ .xp-grille{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){ .xp-cadre > video,.xp-mascotte > video{display:none} *{transition:none!important} }

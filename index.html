@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xperium · l’expérience du terrain, la force de l’IA</title>
+<meta name="description" content="Xperium : l’expérience du terrain, la force de l’IA, un univers qui grandit. Logiciels, jeux, projets, équipes IA.">
+<link rel="preload" as="image" href="images/accueil-arbre-de-vie.png">
+<link rel="stylesheet" href="xperium.css">
+</head>
+<body class="xp-accueil">
+<a class="xp-saut" href="#univers">Aller aux univers</a>
+
+<header class="xp-scene">
+  <div class="xp-cadre" id="xp-cadre">
+    <!-- l'image validée, telle quelle : visible tout de suite, nette -->
+    <img class="xp-fixe" src="images/accueil-arbre-de-vie.png" width="1672" height="941"
+         alt="Un arbre de vie électrique, un X lumineux au cœur du tronc, et cinq médaillons : Logiciels, Jeux, Projets, Équipes IA, Notre histoire.">
+    <!-- la vidéo : chargée après la page, jamais en « mouvement réduit » ; 2 copies pour une boucle sans saut -->
+    <video muted playsinline preload="none" aria-hidden="true" data-src="images/accueil-arbre-anime-v2.mp4"></video>
+    <video muted playsinline preload="none" aria-hidden="true" data-src="images/accueil-arbre-anime-v2.mp4"></video>
+    <h1 class="xp-cache">Xperium</h1>
+    <p class="xp-cache">L’expérience du terrain, la force de l’IA, un univers qui grandit.</p>
+    <!-- les zones cliquables sur les médaillons : fabriquées d'après la liste (univers.js) -->
+    <ul class="xp-portes" id="xp-portes" aria-label="Les univers d’Xperium"></ul>
+  </div>
+</header>
+
+<div class="xp-suite">
+<!-- les racines derrière le contenu (image de Solo, telle quelle) -->
+<div class="xp-racines" aria-hidden="true" data-src="images/racines.png"></div>
+<!-- l'accueil du visiteur : la mascotte (petit robot à capuche) qui fait coucou. Image fixe d'abord ; la vidéo
+     (muette, en boucle) n'est chargée que si « réduire les animations » n'est pas demandé. -->
+<section class="xp-bienvenue" aria-labelledby="t-bienvenue">
+  <div class="xp-mascotte">
+    <img src="images/mascotte-coucou-repli.jpg" width="1280" height="720" alt="La mascotte d’Xperium, un petit robot à capuche, fait coucou.">
+    <video muted loop autoplay playsinline preload="none" aria-hidden="true" data-src="images/mascotte-coucou.mp4"></video>
+  </div>
+  <div class="xp-bienvenue-texte">
+    <h2 id="t-bienvenue">Bienvenue chez Xperium</h2>
+    <p>Je suis le compagnon de l’univers Xperium. Choisis un univers dans l’arbre, ou dans la liste juste en dessous.</p>
+  </div>
+</section>
+
+<main id="univers" class="xp-liste">
+  <h2>Les univers</h2>
+  <ul class="xp-grille" id="xp-grille"></ul>
+  <noscript><p>Les univers : <a href="univers.html?u=logiciels">Logiciels</a>, <a href="univers.html?u=jeux">Jeux</a>, <a href="univers.html?u=projets">Projets</a>, <a href="univers.html?u=equipes-ia">Équipes IA</a>, <a href="univers.html?u=histoire">Notre histoire</a>.</p></noscript>
+</main>
+
+<footer class="xp-pied">
+  <span>© 2026 Xperium · par Hitmano</span>
+  <a href="https://hitmano-guides.github.io/">Les guides de jeux</a>
+</footer>
+</div>
+
+<script src="univers.js"></script>
+<script src="xperium.js"></script>
+</body>
+</html>
