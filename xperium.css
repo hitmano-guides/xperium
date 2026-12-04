@@ -89,6 +89,8 @@ a{color:inherit}
 
 .xp-pied{max-width:1180px;margin:0 auto;padding:26px 24px 40px;border-top:1px solid var(--bord);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--gris);font-size:16px}
 .xp-pied a{color:var(--or-pale)}
+.xp-pied a.xp-ecrire{color:var(--gris);text-decoration-color:rgba(169,176,194,.45);text-underline-offset:3px}   /* discret : gris comme le pied, or au survol */
+.xp-pied a.xp-ecrire:hover,.xp-pied a.xp-ecrire:focus-visible{color:var(--or-pale);text-decoration-color:currentColor}
 
 /* ================= PAGE D'UNIVERS : un seul modèle ================= */
 .xp-bandeau{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
