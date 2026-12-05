@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Équipe · Xperium</title>
+<meta name="description" content="Les agents IA de Xperium : chacun son métier, tous autour de la même table. Ils préparent, l'humain décide.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icone-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="equipe">
+<a class="xp-sauter" href="#contenu">Aller au contenu</a>
+
+<header class="xp-entete" id="xp-entete">
+  <div class="xp-cadre">
+    <a class="xp-logo" href="index.html" aria-label="Xperium, accueil">X</a>
+    <nav aria-label="Menu principal"><ul class="xp-menu" id="xp-menu"></ul></nav>
+    <button type="button" class="xp-contact" data-ecrire aria-haspopup="dialog">Nous écrire</button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="xp-bandeau" aria-labelledby="titre-equipe">
+    <div class="xp-bandeau-image"><img src="images/arbre-de-vie.png" width="1672" height="941" alt="L'arbre de vie Xperium : un tronc de lumière bleue et dorée, ses racines comme des circuits."></div>
+    <div class="xp-cadre">
+      <h1 id="titre-equipe">L'Équipe</h1>
+      <p>Autour de l'arbre de vie, chacun son métier.</p>
+    </div>
+  </section>
+
+  <section class="xp-section" aria-labelledby="titre-salle">
+    <div class="xp-cadre">
+      <h2 id="titre-salle">La salle de réunion</h2>
+      <p class="xp-intro">Ici, des agents IA travaillent chacun sur un seul métier : chercher, dessiner, écrire, vérifier.<br>
+        Ils préparent, l'humain décide : rien ne sort sans son accord.</p>
+
+      <div class="xp-salle" id="xp-salle">
+        <div class="xp-rangee" id="xp-rangee-haut"></div>
+        <div class="xp-bout-de-table">
+          <div class="xp-portrait"><img src="images/maison-xperium-technologique.webp" width="1536" height="1024" alt="Le petit robot à capuche, mascotte de Xperium."></div>
+          <b>Le compagnon</b>
+          <small>Il t'accueille et te fait visiter la maison.</small>
+        </div>
+        <div class="xp-table">
+          <div><img class="xp-arbre" src="images/maison-xperium-technologique.webp" width="1536" height="1024" alt=""><b>La table de réunion</b><small>Clique sur un siège pour lire la fiche.</small></div>
+        </div>
+        <div class="xp-place-droite" id="xp-place-droite"></div>
+        <div class="xp-rangee" id="xp-rangee-bas"></div>
+        <div class="xp-fiche" id="xp-fiche" role="region" aria-live="polite" aria-label="Fiche du membre" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xp-section" aria-label="L'équipe en liste">
+    <div class="xp-cadre">
+      <table class="xp-liste">
+        <caption>La même équipe, en liste</caption>
+        <thead><tr><th scope="col">Nom</th><th scope="col">Rôle</th><th scope="col">Équipe</th></tr></thead>
+        <tbody id="xp-liste-corps">
+          <tr><th scope="row">Le compagnon</th><td>Il t'accueille et te fait visiter la maison.</td><td>La mascotte</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="xp-section" aria-label="Pour aller plus loin">
+    <div class="xp-cadre">
+      <div class="xp-fin">
+        <p>Envie de savoir comment cette équipe est née ? Tout est raconté dans le Livre de bord.</p>
+        <a class="xp-bouton" href="index.html#livre-de-bord">Ouvrir le Livre de bord</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="xp-pied" id="xp-pied"></footer>
+<script src="equipe-donnees.js"></script>
+<script src="cle-formulaire.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
