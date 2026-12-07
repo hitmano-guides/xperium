@@ -1,5 +1,5 @@
 /* PAGE L'ÉQUIPE : les membres présentés au public.
-   Proposition d'Amy (TEXTES-Amy.txt du 05/12/2026), SANS surnoms : le métier sert de nom.
+   Textes relus le 05/12/2026, SANS surnoms : le métier sert de nom.
    ⚠ C'est Hitmano qui décide quels membres montrer et s'il veut leurs surnoms. Pour changer la table, on change seulement cette liste.
    Ordre = ordre de lecture des sièges (en haut de gauche à droite, puis en bas). */
 window.XP_EQUIPE = {

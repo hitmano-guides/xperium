@@ -1,5 +1,5 @@
 /* SITE XPERIUM V1 : ce qui est commun à toutes les pages (menu, plan de la maison, journal, pied de page)
-   et la salle de réunion de la page L'Équipe. Textes : TEXTES-Amy.txt du 05/12/2026. */
+   et la salle de réunion de la page L'Équipe. Textes relus le 05/12/2026. */
 (function () {
   "use strict";
 
@@ -101,6 +101,8 @@
       '<label class="xp-piege" aria-hidden="true">Ne pas cocher<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>' +
       '<p class="xp-ecrire-etat" role="status" aria-live="polite"></p>' +
       '<div class="xp-ecrire-boutons"><button type="button" class="xp-ecrire-fermer">Fermer</button><button type="submit" class="xp-bouton">Envoyer</button></div>' +
+      /* Confidentialité (revue de sécurité du 07/12/2026) */
+      '<p class="xp-ecrire-confid">🔒 Ton adresse sert seulement à te répondre. Ton message passe par le service Web3Forms&nbsp;; il n\x27est pas gardé sur ce site.</p>' +
     "</form>");
   document.body.appendChild(fenetre);
   var formulaire = fenetre.querySelector("form"), etat = fenetre.querySelector(".xp-ecrire-etat"), ouvreur = null;

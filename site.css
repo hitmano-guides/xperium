@@ -1,5 +1,5 @@
 /* SITE XPERIUM V1 : feuille de style commune.
-   Style 1 « technologique électrique » (choix du 05/12/2026). Couleurs, polices et effets : DESIGN-Tawnia.txt.
+   Style 1 « technologique électrique » (choix du 05/12/2026). Couleurs, polices et effets : notre maquette du 05/12/2026.
    Règle : la lueur est réservée au survol, au bouton principal et aux lignes de l'image ; le reste est calme et lisible. */
 
 /* ---------- 1. Polices (rangées dans le site, aucun lien vers Google) ---------- */
@@ -247,6 +247,7 @@ a.xp-tuile:hover .xp-fleche, a.xp-tuile:focus-visible .xp-fleche { opacity: 1; }
 .xp-ecrire-fermer { height: 52px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--trait); background: transparent; color: var(--texte); font: 600 16px/1 var(--plex); cursor: pointer; }
 .xp-ecrire-fermer:hover { background: var(--nuit-3); }
 .xp-ecrire .xp-bouton { border: 0; cursor: pointer; }
+.xp-ecrire-confid { margin: -2px 0 0; color: var(--texte-doux); font-size: 14px; line-height: 1.45; }
 
 /* ---------- 13. Mouvement réduit : pas de montée ni de transition, seulement bord et fond ---------- */
 @media (prefers-reduced-motion: reduce) {
